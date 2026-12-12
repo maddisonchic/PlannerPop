@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlannerPop</title>
+<meta name="claude:search" content="PlannerPop is a shop for printable planners: homework planners, birthday planners, calendars and checklists sold as digital downloads for $3 to $12. Shoppers browse and buy, and paid members list their own printables, with premium items for higher plans. Bubblegum pink header, white paper page previews, rounded playful type. Like an online printables or planner marketplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1320);--card:light-dark(#fff1f7,#261c2e);--ink:light-dark(#22162b,#f7eff9);--mut:light-dark(#62566b,#bcaec5);--line:light-dark(#f0dbe6,#3d2f47);--band:light-dark(#ff5fa2,#3a1f3d);--bandInk:light-dark(#22162b,#ff8fbf);--hot:light-dark(#d81b6a,#ff7ab3);--sky:light-dark(#0a6fb8,#6cc4ff);--sun:#ffd23f;--ok:light-dark(#0b7a4b,#5fe0a4);--paper:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+h2{font-size:26px}h3{font-size:19px;font-weight:700}
+p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{background:var(--band);color:var(--bandInk);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 28px "Baloo 2",sans-serif;text-decoration:none;color:inherit}
+.logo svg{width:40px;height:46px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:inherit;font-weight:800}
+nav a[aria-current]{background:var(--bandInk);color:var(--band)}
+.who{display:flex;align-items:center;gap:8px;margin-left:auto}
+.who select{min-height:44px;border-radius:12px;border:2px solid var(--bandInk);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+.plan{font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bandInk);color:var(--band);white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.head p{color:var(--mut);max-width:62ch;margin-top:8px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:transparent;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-width:1.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+textarea.field{padding:10px 12px;min-height:80px;resize:vertical}
+.search{flex:1 1 220px;max-width:340px}
+.filters select.field{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.card{background:var(--card);border-radius:22px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.thumb{border:0;padding:16px 22px 0;border-radius:16px;background:color-mix(in srgb,var(--t) 22%,var(--bg));cursor:pointer;display:block;overflow:hidden;aspect-ratio:1/1.05}
+.thumb svg{width:100%;display:block;filter:drop-shadow(0 6px 10px rgb(34 22 43/.18));transition:transform .25s}
+.thumb:hover svg{transform:translateY(-6px) rotate(-1.5deg)}
+.meta p{color:var(--mut);font-size:14px;margin-top:4px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.price{font:800 22px "Baloo 2",sans-serif;white-space:nowrap}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--sun);color:#22162b;white-space:nowrap}
+.kind{font-size:13px;font-weight:800;color:var(--hot)}
+.own{font-size:13px;font-weight:800;color:var(--ok);white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:26px}
+.empty{padding:40px 20px;text-align:center;color:var(--mut);background:var(--card);border-radius:22px;display:grid;gap:10px;justify-items:center}
+.empty h2{color:var(--ink)}
+dialog{border:0;border-radius:24px;padding:0;background:var(--bg);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgb(26 12 30/.55)}
+.dlg{padding:clamp(18px,3vw,28px);display:grid;gap:16px}
+.dlg .x{justify-self:end;margin:-6px -6px -40px 0}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.big{padding:20px;border-radius:18px;background:color-mix(in srgb,var(--t) 22%,var(--bg))}
+.big svg{width:100%;display:block;filter:drop-shadow(0 8px 14px rgb(34 22 43/.2))}
+.lock{background:var(--card);border-radius:14px;padding:12px 14px;font-weight:600}
+ul.inc{margin:0;padding-left:20px;display:grid;gap:4px}
+.sell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.panel{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.form label,.lbl{display:grid;gap:4px;font-size:14px;font-weight:800}
+.wide{grid-column:1/-1}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--hot)}
+.prev{position:sticky;top:16px}
+.prev .big{padding:24px 30px}
+.sec{margin-top:34px;display:grid;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px}
+.stat{background:var(--card);border-radius:18px;padding:16px}
+.stat b{display:block;font:800 clamp(28px,3.6vw,38px) "Baloo 2",sans-serif;white-space:nowrap;line-height:1.1}
+.stat span{color:var(--mut);font-size:14px;font-weight:700}
+.stat.hero{background:var(--band);color:var(--bandInk)}.stat.hero span{color:inherit}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut)}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-weight:700}
+.brow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{height:22px;border-radius:999px;background:var(--card);overflow:hidden}
+.bfill{height:100%;border-radius:999px;background:var(--hot)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.pc{background:var(--card);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;border:3px solid transparent}
+.pc.cur{border-color:var(--hot)}
+.pc .amt{font:800 46px "Baloo 2",sans-serif;line-height:1}
+.pc .amt small{font:600 16px Nunito,sans-serif;color:var(--mut)}
+.pc ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;flex:1}
+.pc li{display:flex;gap:8px}
+.pc li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:5px;background:var(--hot);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 72%)}
+.pc li.no{color:var(--mut);text-decoration:line-through}
+.pc li.no::before{background:var(--line);clip-path:none;border-radius:50%;transform:scale(.5)}
+.cmp{display:grid;gap:8px}
+.cmp .r{display:grid;grid-template-columns:minmax(0,12em) repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-weight:700;font-size:14px}
+.cmp .c{height:34px;border-radius:10px;background:var(--card);display:grid;place-items:center;color:var(--mut)}
+.cmp .c.y{background:var(--hot);color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;transition:transform .3s;z-index:9;max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+@media(max-width:900px){.sell{grid-template-columns:minmax(0,1fr)}.prev{position:static;order:-1;max-width:340px}}
+@media(max-width:600px){.who{margin-left:0;width:100%}.who select{flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:10px}.thumb{padding:10px 12px 0}.price{font-size:19px}.split{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.brow{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em}.cmp .r{grid-template-columns:minmax(0,7em) repeat(4,minmax(0,1fr));font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#shop"><svg viewBox="0 0 40 46" aria-hidden="true"><rect x="3" y="5" width="34" height="38" rx="5" fill="#fff" stroke="#22162b" stroke-width="2.5"/><rect x="3" y="5" width="34" height="10" rx="5" fill="#ffd23f" stroke="#22162b" stroke-width="2.5"/><path d="M11 2v8M20 2v8M29 2v8" stroke="#22162b" stroke-width="3" stroke-linecap="round"/><path d="M10 24l3 3 5-6M10 34l3 3 5-6" fill="none" stroke="#d81b6a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 25h9M22 35h9" stroke="#22162b" stroke-width="2.4" stroke-linecap="round"/></svg>PlannerPop</a>
+  <nav id="nav" aria-label="Main"><a href="#shop">Shop</a><a href="#sell">Sell</a><a href="#downloads">My downloads</a><a href="#plans">Plans</a></nav>
+  <div class="who"><label for="acct" class="plan" id="planTag">Free</label><select id="acct" aria-label="Signed in as"></select></div>
+</header>
+<main id="main"><p>Loading PlannerPop…</p></main>
+<footer><span>PlannerPop: printables you download and print at home. Sample shops, items and sales are made up for this demo; payments are simulated.</span><button class="btn sm" data-act="reset">Reset demo</button></footer>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const KINDS={hw:'Homework planner',bday:'Birthday planner',cal:'Calendar',check:'Checklist'};
+const COLORS=['#ff5fa2','#ffd23f','#3fb8ff','#7ad89a','#a78bfa','#ff8a3d','#2ec4b6','#ef4444'];
+const PRICES=[3,4,5,6,7,8,9,10,11,12];
+const PLANS=[
+ {id:'free',name:'Free',price:0,perks:[0]},
+ {id:'s15',name:'Seller',price:15,perks:[0,1]},
+ {id:'s20',name:'Seller Plus',price:20,perks:[0,1,2]},
+ {id:'s25',name:'Pro',price:25,perks:[0,1,2,3]}];
+const PERKS=['Buy items','Sell items','Buy premium items','Sell premium items'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=v=>'$'+(+v).toFixed(2);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const okCol=c=>/^#[0-9a-f]{6}$/i.test(c)?c:COLORS[0];
+const INK='#22162b',LINE='#d9cfe0';
+
+/* ---------- printable page drawings (letter page, 170 x 220) ---------- */
+function pageSVG(it,label){
+ const c=okCol(it.color),t=esc(it.title),k=it.kind;
+ const ln=(x1,y1,x2,y2,w=1,s=LINE)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s}" stroke-width="${w}"/>`;
+ let body='';
+ if(k==='hw'){
+  const days=['Mon','Tue','Wed','Thu','Fri'];
+  body=days.map((d,i)=>{const y=50+i*31;return `<rect x="12" y="${y}" width="26" height="27" rx="4" fill="${c}" opacity=".9"/><text x="25" y="${y+17}" text-anchor="middle" font-size="8" font-weight="800" fill="${INK}">${d}</text>${[0,1,2].map(j=>`<rect x="44" y="${y+3+j*8}" width="5" height="5" rx="1" fill="none" stroke="${INK}" stroke-width=".8"/>${ln(52,y+8+j*8,118,y+8+j*8)}`).join('')}${ln(124,y,124,y+27,.8)}${ln(128,y+10,158,y+10)}${ln(128,y+20,158,y+20)}`}).join('')+
+  `<text x="128" y="46" font-size="6" font-weight="800" fill="${INK}">Due</text><text x="44" y="46" font-size="6" font-weight="800" fill="${INK}">Assignments</text><rect x="12" y="207" width="146" height="5" rx="2.5" fill="${c}" opacity=".35"/>`;
+ }else if(k==='bday'){
+  body=`<g transform="translate(18 44)"><rect x="6" y="34" width="52" height="30" rx="4" fill="${c}"/><rect x="10" y="20" width="44" height="16" rx="4" fill="#fff" stroke="${INK}" stroke-width="1"/><path d="M6 44q6 6 13 0t13 0 13 0 13 0" fill="none" stroke="#fff" stroke-width="2"/>${[18,32,46].map(x=>`<rect x="${x-1.5}" y="8" width="3" height="12" fill="#ffd23f" stroke="${INK}" stroke-width=".6"/><path d="M${x} 0q4 5 0 7q-4-2 0-7Z" fill="#ff8a3d"/>`).join('')}</g>`+
+  `<g font-size="6.5" font-weight="800" fill="${INK}"><text x="92" y="52">Party date</text><text x="92" y="78">Theme</text><text x="92" y="104">Budget</text></g>${ln(92,60,158,60)}${ln(92,86,158,86)}${ln(92,112,158,112)}`+
+  `<rect x="12" y="124" width="70" height="86" rx="5" fill="${c}" opacity=".18"/><rect x="88" y="124" width="70" height="86" rx="5" fill="${c}" opacity=".18"/><g font-size="7" font-weight="800" fill="${INK}"><text x="18" y="136">Guest list</text><text x="94" y="136">To buy</text></g>`+
+  [0,1,2,3,4,5,6].map(i=>`${ln(18,148+i*9,76,148+i*9)}<rect x="94" y="${143+i*9}" width="5" height="5" rx="1" fill="#fff" stroke="${INK}" stroke-width=".7"/>${ln(102,148+i*9,152,148+i*9)}`).join('');
+ }else if(k==='cal'){
+  const mi=(+(it.month??new Date().getMonth())||0)%12,mo=MONTHS[mi],first=new Date(2027,mi,1).getDay(),dim=new Date(2027,mi+1,0).getDate(),cw=20.8,ch=26;
+  body=`<text x="85" y="56" text-anchor="middle" font-size="16" font-weight="800" fill="${c}" stroke="${INK}" stroke-width=".4">${mo} 2027</text>`+'SMTWTFS'.split('').map((d,i)=>`<text x="${12+cw*i+cw/2}" y="72" text-anchor="middle" font-size="7" font-weight="800" fill="${INK}">${d}</text>`).join('')+
+  Array.from({length:42},(_,i)=>{const d=i-first+1,x=12+cw*(i%7),y=77+ch*Math.floor(i/7);if(y>200)return'';return `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${d>0&&d<=dim&&(i%7===0||i%7===6)?c:'#fff'}" fill-opacity="${d>0&&d<=dim&&(i%7===0||i%7===6)?.22:1}" stroke="${LINE}" stroke-width=".7"/>${d>0&&d<=dim?`<text x="${x+3}" y="${y+8}" font-size="6" fill="${INK}">${d}</text>`:''}`}).join('');
+ }else{
+  body=[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>{const y=50+i*12.4,done=i<4;return `<rect x="16" y="${y}" width="8" height="8" rx="2" fill="${done?c:'#fff'}" stroke="${INK}" stroke-width=".9"/>${done?`<path d="M17.5 ${y+4}l2 2 3.5-4" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`:''}${ln(30,y+7,154,y+7)}`}).join('')+`<circle cx="148" cy="206" r="5" fill="${c}"/><circle cx="136" cy="206" r="3" fill="${c}" opacity=".6"/>`;
+ }
+ return `<svg viewBox="0 0 170 220" role="img" aria-label="${esc(label||it.title)} printable page" font-family="Nunito,sans-serif"><rect width="170" height="220" rx="3" fill="#fff"/><rect x="0" y="0" width="170" height="34" rx="3" fill="${c}"/><rect y="20" width="170" height="14" fill="${c}"/><text x="12" y="23" font-family="'Baloo 2',sans-serif" font-size="${t.length>20?11:14}" font-weight="800" fill="${INK}">${t}</text>${body}</svg>`;
+}
+
+/* ---------- sample data ---------- */
+function seed(){
+ const day=864e5,now=Date.now();
+ const users=[
+  {id:'ari',name:'Ari',shop:'Paper Bloom',tier:'s25'},
+  {id:'maya',name:'Maya',shop:'Maya Makes',tier:'s15'},
+  {id:'theo',name:'Theo',shop:'Desk Doodles',tier:'s20'},
+  {id:'june',name:'June',shop:'June Prints',tier:'s25'},
+  {id:'jamie',name:'Jamie',shop:'',tier:'free'}];
+ const I=(id,title,kind,owner,price,color,premium,sold,ago,desc,pages,month)=>({id,title,kind,owner,price,color,premium,sold,made:now-ago*day,desc,pages,month});
+ const items=[
+  I('hw1','Weekly Homework Planner','hw','maya',4,'#3fb8ff',false,412,40,'Monday to Friday columns with a checkbox for every assignment and a due-date column.',2),
+  I('hw2','Exam Season Planner','hw','ari',9,'#a78bfa',true,96,9,'Homework weeks plus a revision tracker, exam countdown and grade log.',8),
+  I('bd1','Birthday Party Planner','bday','june',6,'#ff5fa2',false,233,22,'Plan the date, theme and budget, then track guests and the shopping list.',4),
+  I('bd2','Sleepover Party Kit','bday','ari',12,'#ff8a3d',true,58,5,'Party planner, invite cards, snack list and a games checklist in one bundle.',10),
+  I('ca1','2027 Monthly Calendar','cal','theo',8,'#7ad89a',false,301,60,'Twelve month pages with big boxes for writing in, weekends shaded.',12,0),
+  I('ca2','School Year Calendar','cal','june',10,'#2ec4b6',true,74,14,'August to June, one month a page, with term dates and a holiday tracker.',11,7),
+  I('ca3','Birthday Month Calendar','cal','maya',3,'#ffd23f',false,150,30,'One printable month to mark birthdays and party days.',1,4),
+  I('ck1','Morning Routine Checklist','check','theo',3,'#ffd23f',false,520,50,'Thirteen tick boxes for a calm school morning. Print it or slide it in a sheet protector.',1),
+  I('ck2','Back to School Checklist','check','maya',5,'#ef4444',false,188,12,'Supplies, uniform, forms and first-week jobs, ready to tick off.',3),
+  I('ck3','Room Reset Checklist','check','june',4,'#3fb8ff',false,96,3,'A Sunday tidy-up list for bedrooms and desks.',1),
+  I('hw3','Reading Log and Planner','hw','theo',5,'#ff5fa2',false,142,18,'Homework week on one side, reading minutes and book list on the other.',2)];
+ const orders=[];
+ [['hw1','jamie',1],['bd1','theo',2],['hw2','theo',3],['hw1','june',4],['ck2','ari',2],['ca3','jamie',6],['hw1','theo',8],['ck2','june',9],['bd1','maya',11]].forEach(([it,buyer,ago],i)=>{
+  const x=items.find(q=>q.id===it);orders.push({id:uid(),item:it,buyer,price:x.price,at:now-ago*day+i*36e5})});
+ return {v:1,me:'ari',users,items,orders,lib:{ari:['ck1','ca1'],jamie:['hw1','ca3'],theo:['bd1','hw2','hw1'],june:['hw1','ck2'],maya:['bd1']}};
+}
+const KEY='plannerpop.v1';
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==1||!Array.isArray(S.items))S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const me=()=>S.users.find(u=>u.id===S.me)||S.users[0];
+const user=id=>S.users.find(u=>u.id===id)||{name:'Someone',shop:'Closed shop',tier:'free'};
+const plan=id=>PLANS.find(p=>p.id===id)||PLANS[0];
+const lvl=u=>PLANS.indexOf(plan(u.tier));
+const can={sell:u=>lvl(u)>=1,buyPrem:u=>lvl(u)>=2,sellPrem:u=>lvl(u)>=3};
+const owns=(u,id)=>(S.lib[u.id]||[]).includes(id);
+/* a listing shows in the shop only while its seller's plan still allows it */
+const live=it=>!it.removed&&can.sell(user(it.owner))&&(!it.premium||can.sellPrem(user(it.owner)));
+
+/* ---------- ui helpers ---------- */
+const $=s=>document.querySelector(s);
+const main=$('#main'),dlg=$('#dlg');
+let toastT,view='shop';
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+function modal(html){dlg.innerHTML=`<div class="dlg"><button class="btn sm x" data-act="close">Close</button>${html}</div>`;if(!dlg.open)dlg.showModal()}
+const close=()=>{if(dlg.open)dlg.close()};
+function header(){
+ const u=me(),p=plan(u.tier);
+ $('#acct').innerHTML=S.users.map(x=>`<option value="${esc(x.id)}"${x.id===u.id?' selected':''}>${esc(x.name)}${x.shop?' ('+esc(x.shop)+')':''}</option>`).join('')+'<option value="__new">New account…</option>';
+ $('#planTag').textContent=p.name+(p.price?' $'+p.price:'');
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+view));
+}
+
+/* ---------- shop ---------- */
+const F={q:'',kind:'all',type:'all',sort:'pop'};
+function itemCard(it){
+ const u=me(),o=user(it.owner);
+ return `<article class="card"><button class="thumb" style="--t:${okCol(it.color)}" data-act="open" data-id="${esc(it.id)}" aria-label="View ${esc(it.title)}">${pageSVG(it)}</button>
+ <div class="meta"><span class="kind">${KINDS[it.kind]||'Printable'}</span><h3>${esc(it.title)}</h3><p>by ${esc(o.shop||o.name)}, ${+it.pages||1} page${+it.pages===1?'':'s'}</p></div>
+ <div class="row"><span class="price">${m(it.price)}</span>${it.premium?'<span class="tag">Premium</span>':''}${owns(u,it.id)?'<span class="own">Downloaded</span>':''}</div></article>`;
+}
+function shopView(){
+ const q=F.q.toLowerCase();
+ let list=S.items.filter(it=>live(it)&&(F.kind==='all'||it.kind===F.kind)&&(F.type==='all'||(F.type==='prem')===!!it.premium)&&(!q||(it.title+' '+user(it.owner).shop+' '+KINDS[it.kind]).toLowerCase().includes(q)));
+ const sorts={pop:(a,b)=>b.sold-a.sold,new:(a,b)=>b.made-a.made,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price};
+ list.sort(sorts[F.sort]||sorts.pop);
+ return `<div class="head"><div><h1>Printable planners, calendars and checklists</h1><p>Buy once, download instantly, print at home as often as you like. Every item is $3 to $12.</p></div></div>
+ <div class="filters" role="group" aria-label="Filter items">
+  <input class="field search" id="q" type="search" placeholder="Search printables and shops" value="${esc(F.q)}" aria-label="Search">
+  ${[['all','All'],...Object.entries(KINDS)].map(([k,v])=>`<button class="chip" data-act="kind" data-v="${k}" aria-pressed="${F.kind===k}">${k==='all'?v:v+'s'}</button>`).join('')}
+  <select class="field" id="type" aria-label="Item type"><option value="all">All items</option><option value="std"${F.type==='std'?' selected':''}>Standard</option><option value="prem"${F.type==='prem'?' selected':''}>Premium</option></select>
+  <select class="field" id="sort" aria-label="Sort"><option value="pop">Most popular</option><option value="new"${F.sort==='new'?' selected':''}>Newest</option><option value="low"${F.sort==='low'?' selected':''}>Price: low to high</option><option value="high"${F.sort==='high'?' selected':''}>Price: high to low</option></select>
+ </div>
+ ${list.length?`<div class="grid">${list.map(itemCard).join('')}</div>`:`<div class="empty">Nothing matches that search.<button class="btn" data-act="clearf">Clear filters</button></div>`}`;
+}
+function openItem(id){
+ const it=S.items.find(x=>x.id===id);if(!it)return;
+ const u=me(),o=user(it.owner);
+ let act;
+ if(it.owner===u.id)act=`<p class="lock">This is your listing. It has sold ${it.sold} copies.</p>`;
+ else if(owns(u,it.id))act=`<button class="btn pri" data-act="print" data-id="${esc(it.id)}">Open printable</button>`;
+ else if(it.premium&&!can.buyPrem(u))act=`<p class="lock">Premium items need the Seller Plus ($20) or Pro ($25) plan.</p><a class="btn pri" href="#plans" data-act="close">See plans</a>`;
+ else act=`<button class="btn pri" data-act="checkout" data-id="${esc(it.id)}">Buy for ${m(it.price)}</button>`;
+ modal(`<div class="split"><div class="big" style="--t:${okCol(it.color)}">${pageSVG(it)}</div>
+ <div style="display:grid;gap:14px"><div><span class="kind">${KINDS[it.kind]}</span><h2>${esc(it.title)}</h2><p style="color:var(--mut);margin-top:6px">by ${esc(o.shop||o.name)}</p></div>
+ <p>${esc(it.desc||'')}</p>
+ <ul class="inc"><li>${+it.pages||1} printable page${+it.pages===1?'':'s'}, US Letter and A4</li><li>Digital download: nothing is shipped</li><li>Print as many copies as you need at home</li></ul>
+ <div class="row"><span class="price">${m(it.price)}</span>${it.premium?'<span class="tag">Premium</span>':''}</div>${act}</div></div>`);
+}
+function checkout(id){
+ const it=S.items.find(x=>x.id===id);if(!it)return;
+ modal(`<h2>Checkout</h2><div class="row" style="justify-content:space-between"><span>${esc(it.title)}</span><span class="price">${m(it.price)}</span></div>
+ <p class="lock">Demo payment: no card is charged. In the real app this step is a payment provider's checkout.</p>
+ <div class="row"><button class="btn pri" data-act="pay" data-id="${esc(it.id)}">Pay ${m(it.price)}</button><button class="btn" data-act="open" data-id="${esc(it.id)}">Back</button></div>`);
+}
+function pay(id){
+ const it=S.items.find(x=>x.id===id),u=me();if(!it||owns(u,id)||it.owner===u.id)return;
+ if(it.premium&&!can.buyPrem(u))return;
+ (S.lib[u.id]=S.lib[u.id]||[]).push(id);it.sold++;
+ S.orders.push({id:uid(),item:id,buyer:u.id,price:it.price,at:Date.now()});
+ save();toast(`${it.title} is in My downloads`);openPrint(id);
+}
+function openPrint(id){
+ const it=S.items.find(x=>x.id===id);if(!it)return;
+ modal(`<h2>${esc(it.title)}</h2><div class="big" style="--t:${okCol(it.color)};max-width:440px;justify-self:center;width:100%">${pageSVG(it)}</div>
+ <p class="lock">In the real app this button downloads a print-ready PDF (${+it.pages||1} page${+it.pages===1?'':'s'}). This preview can't save files, so it copies the page as an SVG instead.</p>
+ <div class="row"><button class="btn pri" data-act="copysvg" data-id="${esc(it.id)}">Copy page as SVG</button><a class="btn" href="#downloads" data-act="close">My downloads</a></div>`);
+}
+
+/* ---------- sell ---------- */
+let draft={title:'My Study Planner',kind:'hw',price:5,color:'#ff5fa2',premium:false,desc:'',pages:2};
+function sellView(){
+ const u=me();
+ if(!can.sell(u))return `<div class="head"><div><h1>Sell your printables</h1><p>Open a shop and list your own planners, calendars and checklists.</p></div></div>
+ <div class="empty"><h2>Selling starts on the Seller plan</h2><p>Free accounts can buy items. Seller ($15) lets you sell; Pro ($25) lets you sell premium items too.</p><a class="btn pri" href="#plans">See plans</a></div>`;
+ const ids=S.items.filter(i=>i.owner===u.id).map(i=>i.id),mine=S.items.filter(i=>i.owner===u.id&&!i.removed);
+ const sales=S.orders.filter(o=>ids.includes(o.item)).sort((a,b)=>b.at-a.at);
+ const total=sales.reduce((s,o)=>s+o.price,0),month=sales.filter(o=>Date.now()-o.at<30*864e5).reduce((s,o)=>s+o.price,0);
+ const best=S.items.filter(i=>ids.includes(i.id)).map(i=>({i,n:sales.filter(o=>o.item===i.id).length})).sort((a,b)=>b.n-a.n),top=Math.max(1,...best.map(b=>b.n));
+ const sp=can.sellPrem(u);
+ return `<div class="head"><div><h1>${esc(u.shop||u.name+"'s shop")}</h1><p>List a new printable, then keep an eye on what sells.</p></div></div>
+ <div class="sell"><form class="panel" id="listf"><h2>New listing</h2><div class="form">
+  <label class="wide">Title<input class="field" id="ftitle" maxlength="40" required value="${esc(draft.title)}"></label>
+  <label>Type<select class="field" id="fkind">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}"${draft.kind===k?' selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Price<select class="field" id="fprice">${PRICES.map(v=>`<option value="${v}"${v===draft.price?' selected':''}>$${v}.00</option>`).join('')}</select></label>
+  <label>Pages<input class="field" id="fpages" type="number" min="1" max="60" value="${+draft.pages||1}"></label>
+  <div class="lbl">Colour<div class="sws">${COLORS.map(c=>`<button type="button" class="sw" data-act="color" data-v="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${draft.color===c}"></button>`).join('')}</div></div>
+  <label class="wide">Description<textarea class="field" id="fdesc" maxlength="200" placeholder="What's on each page and who it's for">${esc(draft.desc)}</textarea></label>
+  <label class="check wide"><input type="checkbox" id="fprem"${draft.premium&&sp?' checked':''}${sp?'':' disabled'}> Premium item${sp?'':' (needs the Pro plan, $25)'}</label>
+ </div><div class="row"><button class="btn pri" type="submit">Publish to shop</button><span id="fmsg" style="color:var(--mut);font-size:14px">Files upload here in the real app; the preview stands in for your PDF.</span></div></form>
+ <div class="prev"><div class="big" id="fprev" style="--t:${okCol(draft.color)}">${pageSVG(draft)}</div></div></div>
+ <section class="sec"><h2>Your sales</h2><div class="stats">
+  <div class="stat hero"><b>${m(total)}</b><span>Total sales</span></div><div class="stat"><b>${m(month)}</b><span>Last 30 days</span></div><div class="stat"><b>${sales.length}</b><span>Orders</span></div><div class="stat"><b>${mine.length}</b><span>Listings</span></div></div>
+  ${best.length?`<div class="bars">${best.map(b=>`<div class="brow"><span>${esc(b.i.title)}</span><div class="btrack"><div class="bfill" style="width:${b.n/top*100}%"></div></div><span class="n">${b.n} sold</span></div>`).join('')}</div>`:''}</section>
+ <section class="sec"><h2>Listings</h2>${mine.length?`<div class="scroll"><table><thead><tr><th>Item</th><th>Type</th><th class="n">Price</th><th>Status</th><th></th></tr></thead><tbody>${mine.map(i=>`<tr><td><strong>${esc(i.title)}</strong>${i.premium?' <span class="tag">Premium</span>':''}</td><td>${KINDS[i.kind]}</td><td class="n">${m(i.price)}</td><td>${live(i)?'Live':'Paused: needs Pro'}</td><td class="n"><button class="btn sm" data-act="unlist" data-id="${esc(i.id)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Your listings show up here once you publish one.</div>'}</section>
+ ${sales.length?`<section class="sec"><h2>Recent orders</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Item</th><th>Buyer</th><th class="n">Amount</th></tr></thead><tbody>${sales.slice(0,8).map(o=>`<tr><td>${new Date(o.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td>${esc((S.items.find(i=>i.id===o.item)||{}).title||'Removed item')}</td><td>${esc(user(o.buyer).name)}</td><td class="n">${m(o.price)}</td></tr>`).join('')}</tbody></table></div></section>`:''}`;
+}
+function readDraft(){
+ if(!$('#ftitle'))return;
+ draft.title=$('#ftitle').value.slice(0,40);draft.kind=KINDS[$('#fkind').value]?$('#fkind').value:'hw';
+ draft.price=PRICES.includes(+$('#fprice').value)?+$('#fprice').value:5;draft.pages=Math.min(60,Math.max(1,parseInt($('#fpages').value)||1));
+ draft.desc=$('#fdesc').value.slice(0,200);draft.premium=$('#fprem').checked;
+ const p=$('#fprev');p.style.setProperty('--t',okCol(draft.color));p.innerHTML=pageSVG({...draft,title:draft.title||'Untitled'});
+}
+function publish(e){
+ e.preventDefault();readDraft();
+ const u=me();if(!can.sell(u))return;
+ const title=draft.title.trim();if(!title){$('#fmsg').textContent='Give the item a title.';return}
+ S.items.push({id:uid(),title,kind:draft.kind,owner:u.id,price:draft.price,color:draft.color,premium:draft.premium&&can.sellPrem(u),sold:0,made:Date.now(),desc:draft.desc.trim()||'A printable from '+(u.shop||u.name)+'.',pages:draft.pages,month:new Date().getMonth()});
+ save();toast(`${title} is live in the shop`);render();
+}
+
+/* ---------- downloads ---------- */
+function downloadsView(){
+ const u=me(),list=(S.lib[u.id]||[]).map(id=>S.items.find(i=>i.id===id)).filter(Boolean);
+ return `<div class="head"><div><h1>My downloads</h1><p>Everything you've bought. Open any item to print it again; downloads never expire.</p></div></div>
+ ${list.length?`<div class="grid">${list.map(it=>`<article class="card"><button class="thumb" style="--t:${okCol(it.color)}" data-act="print" data-id="${esc(it.id)}" aria-label="Open ${esc(it.title)}">${pageSVG(it)}</button><div class="meta"><span class="kind">${KINDS[it.kind]}</span><h3>${esc(it.title)}</h3><p>by ${esc(user(it.owner).shop||user(it.owner).name)}</p></div><button class="btn sm" data-act="print" data-id="${esc(it.id)}">Open printable</button></article>`).join('')}</div>`
+ :`<div class="empty"><h2>No downloads yet</h2><p>Items you buy land here, ready to print.</p><a class="btn pri" href="#shop">Browse the shop</a></div>`}`;
+}
+
+/* ---------- plans ---------- */
+function plansView(){
+ const u=me(),cur=lvl(u);
+ return `<div class="head"><div><h1>Pick your plan</h1><p>Everyone can buy. Paid plans add selling and premium items. Prices are per month.</p></div></div>
+ <div class="plans">${PLANS.map((p,i)=>`<div class="pc${i===cur?' cur':''}"><h2>${p.name}</h2><div class="amt">$${p.price}<small>${p.price?' a month':' forever'}</small></div>
+  <ul>${PERKS.map((k,j)=>`<li${p.perks.includes(j)?'':' class="no"'}>${k}</li>`).join('')}</ul>
+  ${i===cur?'<button class="btn" disabled>Your plan</button>':`<button class="btn${i>cur?' pri':''}" data-act="plan" data-v="${p.id}">${i>cur?'Upgrade':'Switch'} to ${p.name}</button>`}</div>`).join('')}</div>
+ <section class="sec"><h2>What each plan unlocks</h2><div class="cmp">
+  <div class="r"><span></span>${PLANS.map(p=>`<span style="text-align:center">${p.price?'$'+p.price:'Free'}</span>`).join('')}</div>
+  ${PERKS.map((k,j)=>`<div class="r"><span>${k}</span>${PLANS.map(p=>`<span class="c${p.perks.includes(j)?' y':''}">${p.perks.includes(j)?'Yes':'No'}</span>`).join('')}</div>`).join('')}</div>
+ <p class="note">Plan changes are simulated in this demo; no card is charged. Moving to a lower plan pauses listings that plan can't sell, and they come back if you upgrade again.</p></section>`;
+}
+
+/* ---------- routing and events ---------- */
+const VIEWS={shop:shopView,sell:sellView,downloads:downloadsView,plans:plansView};
+function render(){
+ const h=location.hash.slice(1);view=VIEWS[h]?h:'shop';
+ header();main.innerHTML=VIEWS[view]();
+}
+function newAccount(){
+ modal(`<h2>New account</h2><form id="newf" class="form"><label>Your name<input class="field" id="nname" maxlength="24" required></label><label>Shop name (for selling)<input class="field" id="nshop" maxlength="30"></label><div class="wide row"><button class="btn pri" type="submit">Create free account</button></div></form>`);
+ $('#nname').focus();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,id=b.dataset.id;
+ if(a==='close')close();
+ else if(a==='open')openItem(id);
+ else if(a==='checkout')checkout(id);
+ else if(a==='pay')pay(id);
+ else if(a==='print')openPrint(id);
+ else if(a==='kind'){F.kind=b.dataset.v;render()}
+ else if(a==='clearf'){Object.assign(F,{q:'',kind:'all',type:'all',sort:'pop'});render()}
+ else if(a==='color'){draft.color=okCol(b.dataset.v);document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b));readDraft()}
+ else if(a==='unlist'){const it=S.items.find(i=>i.id===id&&i.owner===me().id);if(it){it.removed=true;save();toast(`${it.title} was removed from the shop`);render()}}
+ else if(a==='plan'){const p=plan(b.dataset.v);me().tier=p.id;save();toast(`You're on ${p.name} now`);render()}
+ else if(a==='copysvg'){const it=S.items.find(i=>i.id===id);if(!it)return;const svg=pageSVG(it).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="850" height="1100" ');
+  try{navigator.clipboard.writeText(svg).then(()=>toast('Page copied as SVG'),()=>toast("Couldn't copy here"))}catch(err){toast("Couldn't copy here")}}
+ else if(a==='reset'){S=seed();save();close();toast('Demo reset');render()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='q'){F.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}
+ else if(e.target.closest('#listf'))readDraft();
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='type'){F.type=t.value;render()}
+ else if(t.id==='sort'){F.sort=t.value;render()}
+ else if(t.id==='acct'){if(t.value==='__new'){t.value=S.me;newAccount()}else{S.me=t.value;save();close();render()}}
+ else if(t.closest('#listf'))readDraft();
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='listf')publish(e);
+ else if(e.target.id==='newf'){e.preventDefault();const name=$('#nname').value.trim().slice(0,24);if(!name)return;const nu={id:uid(),name,shop:$('#nshop').value.trim().slice(0,30),tier:'free'};S.users.push(nu);S.me=nu.id;save();close();toast(`Welcome, ${name}`);render()}
+});
+window.addEventListener('hashchange',()=>{close();render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
